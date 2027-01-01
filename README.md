@@ -47,6 +47,7 @@ Forgot the password? `docker exec argus-monitor python -m argus reset-password`
 - **Alerts** can go to ntfy, Discord or a webhook: once when a problem opens, once when it closes. Quiet hours hold them back without losing them.
 - **History** is kept in full for a day, then as five-minute averages for a month. Every number on a system's page has a graph for the last hour, day, week or month.
 - **A system that stops answering** shows as DOWN after two missed polls. A poll that hangs is not started a second time.
+- **A menu bar app for the Mac** lives in [Argus-Apps](https://github.com/hey-its-brian/Argus-Apps). It shows the same status, notifies you when a problem opens or clears, and raises the alarm when Argus itself stops answering, which Argus cannot do for itself.
 
 ### Power
 
