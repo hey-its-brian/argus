@@ -128,7 +128,8 @@ def disk_checks(found: list[dict]) -> list[Check]:
         if d["temp"] is not None:  # a disk that is spun down reports no temperature, and is not woken to ask
             t = d["temp"]
             status = "crit" if t >= DISK_CRIT_C else "warn" if t >= DISK_WARN_C else "ok"
-            out.append(Check(f"disktemp:{name}", status, f"{name} is at {t} C" + (f" (limit {DISK_CRIT_C if status == 'crit' else DISK_WARN_C} C)" if status != "ok" else ""), 300))
+            limit = f" (limit {DISK_CRIT_C if status == 'crit' else DISK_WARN_C} C)" if status != "ok" else ""
+            out.append(Check(f"disktemp:{name}", status, f"{name} is at {t} C{limit}", 300))
     return out
 
 
@@ -190,7 +191,8 @@ class Unraid(Module):
         Field("emhttp", "Folder with /var/local/emhttp", default="/host/emhttp", required=True,
               help="Unraid keeps the state of the array and every disk here."),
     ]
-    connect = """Argus reads Unraid from three folders, mapped read-only into its container. The Unraid template adds them for you:
+    connect = """Argus reads Unraid from three folders, mapped read-only into its container.
+The Unraid template adds them for you:
 
 - `/proc` as `/host/proc`
 - `/sys` as `/host/sys`
@@ -198,9 +200,12 @@ class Unraid(Module):
 
 Nothing on Unraid needs to be turned on, and Argus cannot change anything there.
 
-For the graphics card's load, temperature and watts, add `--runtime=nvidia` to Extra Parameters in the container's settings. This needs the Nvidia Driver plugin, which Frigate and Plex use as well.
+For the graphics card's load, temperature and watts, add `--runtime=nvidia` to Extra Parameters
+in the container's settings. This needs the Nvidia Driver plugin, which Frigate and Plex use as well.
 
-The watts shown are what the processor (and the graphics card) report about themselves, not what the server draws from the wall. For wall power, put the server on a metering smart plug and pick its sensor under SETUP."""
+The watts shown are what the processor (and the graphics card) report about themselves, not what
+the server draws from the wall. For wall power, put the server on a metering smart plug and pick
+its sensor under SETUP."""
 
     def _var(self, cfg: dict) -> dict[str, str]:
         text = _read(Path(cfg["emhttp"]) / "var.ini")
