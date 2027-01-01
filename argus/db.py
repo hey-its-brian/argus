@@ -45,6 +45,7 @@ CREATE TABLE IF NOT EXISTS problems (
   key TEXT NOT NULL,
   status TEXT NOT NULL,
   message TEXT NOT NULL,
+  hold REAL NOT NULL DEFAULT 0,
   first_seen REAL NOT NULL,
   opened REAL,
   last_bad REAL NOT NULL,
