@@ -51,6 +51,11 @@ class App:
         self._last_upkeep = self._last_prune = 0.0
         self._was_quiet = False
         self._seed()
+        if demo and not self.db.get("demo_backfilled"):
+            from .modules import demo as demo_lab
+
+            demo_lab.backfill(self, self.clock())
+            self.db.set("demo_backfilled", True)
 
     # ---- Systems -----------------------------------------------------------
 
