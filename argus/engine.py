@@ -12,6 +12,7 @@ from . import modules as module_loader
 from .alerts import Outbox
 from .db import DB
 from .history import History
+from .logs import NAMES as LOG_NAMES
 from .logs import Log
 from .modules.base import Context, Module, Node, Problem
 from .net import explain
@@ -22,6 +23,8 @@ SEALED = "enc:"
 POWER_SENSOR_MAX_AGE = 300
 FORGET_DEVICE_AFTER = 86400
 MIN_INTERVAL, MAX_INTERVAL = 5, 3600
+SPARK_METRICS = ["cpu_pct", "mem_pct", "temp_c", "net_rx_bps", "net_tx_bps", "power_w"]
+LEVEL = {"ok": 0, "warn": 1, "crit": 2, "down": 2}  # how a node state counts toward the overall status
 
 
 class App:
@@ -212,6 +215,44 @@ class App:
         with self._lock:
             running = self._running.get(sid)
         return bool(running and not running[0].done())
+
+    def overview(self) -> dict:
+        """Everything the dashboard and the menu bar app show, in one document."""
+        from . import __version__
+
+        now = self.clock()
+        sparks = self.history.sparks(SPARK_METRICS, now)
+        systems, names, parts, internet, worst = [], {}, [], None, 0
+        for s in self.systems():
+            m, state, nodes = self.modules[s["type"]], self.state(s["id"]), []
+            for n in self.nodes(s["id"]) if s["enabled"] else []:
+                names[n["id"]] = n["name"]
+                metrics = n["metrics"]
+                nodes.append({
+                    "id": n["id"], "name": n["name"], "icon": n["icon"], "state": n["state"], "headline": n["headline"], "ts": n["ts"],
+                    "stale": now - n["ts"] > 3 * s["interval"], "metrics": metrics, "power_source": n["power_source"],
+                    "spark": sparks.get(n["id"], {}),
+                })
+                worst = max(worst, LEVEL.get(n["state"], 0))
+                if "power_w" in metrics:
+                    parts.append({"name": n["name"], "watts": metrics["power_w"], "source": n["power_source"]})
+                if internet is None and "gw_loss_pct" in metrics:
+                    internet = {"latency_ms": metrics.get("gw_latency_ms"), "loss_pct": metrics["gw_loss_pct"],
+                                "rx_bps": metrics.get("net_rx_bps"), "tx_bps": metrics.get("net_tx_bps")}
+            systems.append({"id": s["id"], "type": s["type"], "name": s["name"], "icon": m.icon, "hotkey": m.hotkey,
+                            "enabled": bool(s["enabled"]), "state": state, "nodes": nodes})
+        problems = [
+            {"id": p["id"], "system": p["node"].split(":")[0], "node": p["node"], "name": names[p["node"]], "key": p["key"],
+             "status": p["status"], "message": p["message"], "opened": p["opened"]}
+            for p in self.tracker.open() if p["node"] in names
+        ]
+        recent = self.db.all("SELECT ts, level, system, message FROM logs WHERE level >= 30 ORDER BY id DESC LIMIT 12")
+        return {
+            "now": now, "version": __version__, "status": ("ok", "warn", "crit")[worst], "demo": self.demo,
+            "problems": problems, "systems": systems, "internet": internet,
+            "power": {"watts": round(sum(p["watts"] for p in parts), 1), "parts": parts},
+            "recent": [r | {"level": LOG_NAMES[r["level"]]} for r in recent],
+        }
 
     # ---- Polling -----------------------------------------------------------
 
