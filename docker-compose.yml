@@ -1,0 +1,20 @@
+services:
+  argus-monitor:
+    image: ghcr.io/hey-its-brian/argus:latest
+    container_name: argus-monitor
+    restart: unless-stopped
+    ports:
+      - "8585:8585"
+    environment:
+      TZ: America/New_York
+    volumes:
+      - /mnt/user/appdata/argus:/config
+      # The server Argus runs on, for the UNRAID tile. Read-only, so Argus cannot change any of it.
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /var/local/emhttp:/host/emhttp:ro # Unraid only: array and disk state
+      # For the DOCKER tile. The Docker socket gives full control over Docker on this server,
+      # also when it is mapped read-only. A socket proxy that only allows reading is safer: see the README.
+      # - /var/run/docker.sock:/var/run/docker.sock:ro
+    # For the graphics card's load, temperature and watts on the UNRAID tile (needs the Nvidia driver plugin):
+    # runtime: nvidia

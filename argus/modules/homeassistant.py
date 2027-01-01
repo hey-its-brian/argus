@@ -19,7 +19,7 @@ import httpx
 from websockets.exceptions import WebSocketException
 from websockets.sync.client import connect
 
-from ..net import Problem, client, explain
+from ..net import Problem, client, explain, record
 from .base import Check, Field, Module, Node, Section, number
 
 SHOWN_UNAVAILABLE = 20
@@ -79,6 +79,7 @@ class Socket:
                     break
         except (OSError, WebSocketException, TimeoutError, ValueError) as e:
             raise Lost(f"The connection to Home Assistant was lost: {e or type(e).__name__}") from None
+        record(f"ws {kind} {kw.get('endpoint', '')}", json.dumps(m, indent=1))
         if not m.get("success"):
             err = m.get("error") or {}
             raise Refused(str(err.get("code") or ""), str(err.get("message") or "the command failed"))

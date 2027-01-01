@@ -1,8 +1,11 @@
 .git
+.github
 .venv
 .superpowers
+config
 tests
 docs
-config
-__pycache__
-*.md
+unraid
+**/__pycache__
+.ruff_cache
+.pytest_cache

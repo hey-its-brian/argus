@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>argus-monitor</Name>
+  <Repository>ghcr.io/hey-its-brian/argus:latest</Repository>
+  <Registry>https://github.com/hey-its-brian/argus/pkgs/container/argus</Registry>
+  <Network>bridge</Network>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/hey-its-brian/argus/issues</Support>
+  <Project>https://github.com/hey-its-brian/argus</Project>
+  <Overview>Hardware and service health of a home lab on one DECK//OS style web page: Unraid, Docker, pfSense, Pi-hole, Omada, Frigate, a Mac and Home Assistant. Nothing is installed on the systems it watches, and it only ever reads.</Overview>
+  <Category>Tools: Network:Management</Category>
+  <WebUI>http://[IP]:[PORT:8585]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/hey-its-brian/argus/main/unraid/argus-monitor.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/hey-its-brian/argus/main/unraid/icon.png</Icon>
+  <ExtraParams>--restart=unless-stopped</ExtraParams>
+  <Config Name="Web page port" Target="8585" Default="8585" Mode="tcp" Description="Port of the web page." Type="Port" Display="always" Required="true" Mask="false">8585</Config>
+  <Config Name="Settings" Target="/config" Default="/mnt/user/appdata/argus" Mode="rw" Description="Argus's own settings, history, log and saved logins." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/argus</Config>
+  <Config Name="Processes and memory" Target="/host/proc" Default="/proc" Mode="ro" Description="Read by the UNRAID tile: processor, memory, network, uptime. Read-only." Type="Path" Display="always" Required="false" Mask="false">/proc</Config>
+  <Config Name="Hardware sensors" Target="/host/sys" Default="/sys" Mode="ro" Description="Read by the UNRAID tile: temperatures and processor power. Read-only." Type="Path" Display="always" Required="false" Mask="false">/sys</Config>
+  <Config Name="Array state" Target="/host/emhttp" Default="/var/local/emhttp" Mode="ro" Description="Read by the UNRAID tile: array, parity and every disk. Read-only." Type="Path" Display="always" Required="false" Mask="false">/var/local/emhttp</Config>
+  <Config Name="Docker socket (optional)" Target="/var/run/docker.sock" Default="" Mode="ro" Description="Set to /var/run/docker.sock for the DOCKER tile. This gives Argus full control over Docker, also when read-only. A socket proxy is safer: see the README." Type="Path" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Time zone" Target="TZ" Default="America/New_York" Mode="" Description="Quiet hours and the clock use this time zone." Type="Variable" Display="always" Required="true" Mask="false">America/New_York</Config>
+</Container>

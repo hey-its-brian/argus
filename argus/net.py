@@ -15,6 +15,15 @@ class Problem(Exception):
     """A failure with a message written for the person reading the log."""
 
 
+_recorder = None  # set by `python -m argus sample`: a function taking (name, text) for every raw answer
+
+
+def record(name: str, text: str) -> None:
+    """Hand one raw answer to the sample command. Does nothing in normal running."""
+    if _recorder is not None:
+        _recorder(name, text)
+
+
 def explain(e: Exception, what: str) -> str:
     """Turn a network exception into a sentence."""
     text = str(e)
@@ -42,6 +51,9 @@ def client(ctx, base_url: str = "", verify: bool = True, **kw) -> httpx.Client:
     def on_response(r):
         ms = (time.monotonic() - started.pop(id(r.request), time.monotonic())) * 1000
         ctx.debug(f"{r.request.method} {r.request.url.copy_with(query=None)} -> {r.status_code} ({ms:.0f} ms)")
+        if _recorder is not None:
+            r.read()
+            record(f"{r.request.method} {r.request.url.path}", r.text)
 
     return httpx.Client(
         base_url=base_url.strip().rstrip("/"),
@@ -135,6 +147,7 @@ def ssh_run(ctx, c: paramiko.SSHClient, command: str, timeout: int = 60) -> byte
     ctx.debug(f"SSH command: {command}")
     _, out, err = c.exec_command(command, timeout=timeout)
     data = out.read()
+    record("ssh", data.decode(errors="replace"))
     code = out.channel.recv_exit_status()
     if code != 0:
         raise Problem(f"The command '{command}' failed: {err.read().decode(errors='replace').strip() or f'exit code {code}'}")

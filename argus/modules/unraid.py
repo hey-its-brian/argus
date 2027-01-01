@@ -10,7 +10,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
-from ..net import Problem
+from ..net import Problem, record
 from .base import Check, Field, Module, Node, Section, busy_pct
 
 CPU_SENSORS = ("coretemp", "k10temp", "zenpower")
@@ -174,9 +174,11 @@ def _size(kb: float) -> str:
 
 def _read(path: Path) -> str | None:
     try:
-        return path.read_text(errors="replace")
+        text = path.read_text(errors="replace")
     except OSError:
         return None
+    record(str(path), text)
+    return text
 
 
 class Unraid(Module):
