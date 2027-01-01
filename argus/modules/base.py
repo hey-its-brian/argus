@@ -126,6 +126,15 @@ def speed(bps: float) -> str:
     return f"{bps / 1e6:.1f} Mb/s" if bps >= 1e5 else f"{bps / 1e3:.0f} kb/s"
 
 
+def size(n: float) -> str:
+    """A number of bytes in the unit that fits, with three figures: 1.62 TB, 43.0 MB, 512 GB."""
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1000 or unit == "TB":
+            return f"{n:.0f} {unit}" if n >= 100 or unit == "B" else f"{n:.1f} {unit}" if n >= 10 else f"{n:.2f} {unit}"
+        n /= 1000
+    return ""
+
+
 def ago(seconds: float) -> str:
     seconds = max(0, int(seconds))
     for size, unit in ((86400, "d"), (3600, "h"), (60, "min")):

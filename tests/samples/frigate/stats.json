@@ -1,0 +1,133 @@
+{
+ "cameras": {
+  "door": {
+   "camera_fps": 5.0,
+   "process_fps": 5.0,
+   "skipped_fps": 0.0,
+   "detection_fps": 0.4,
+   "detection_enabled": true,
+   "pid": 301,
+   "capture_pid": 310,
+   "ffmpeg_pid": 305,
+   "audio_rms": 0.0,
+   "audio_dBFS": 0.0
+  },
+  "driveway": {
+   "camera_fps": 5.1,
+   "process_fps": 5.1,
+   "skipped_fps": 0.0,
+   "detection_fps": 1.2,
+   "detection_enabled": true,
+   "pid": 321,
+   "capture_pid": 330,
+   "ffmpeg_pid": 325,
+   "audio_rms": 0.0,
+   "audio_dBFS": 0.0
+  },
+  "yard": {
+   "camera_fps": 5.0,
+   "process_fps": 4.9,
+   "skipped_fps": 0.1,
+   "detection_fps": 0.0,
+   "detection_enabled": true,
+   "pid": 341,
+   "capture_pid": 350,
+   "ffmpeg_pid": 345,
+   "audio_rms": 0.0,
+   "audio_dBFS": 0.0
+  },
+  "garage": {
+   "camera_fps": 5.0,
+   "process_fps": 5.0,
+   "skipped_fps": 0.0,
+   "detection_fps": 0.0,
+   "detection_enabled": true,
+   "pid": 361,
+   "capture_pid": 370,
+   "ffmpeg_pid": 365,
+   "audio_rms": 0.0,
+   "audio_dBFS": 0.0
+  }
+ },
+ "detectors": {
+  "onnx": {
+   "inference_speed": 11.8,
+   "detection_start": 0.0,
+   "pid": 280
+  }
+ },
+ "detection_fps": 1.6,
+ "gpu_usages": {
+  "NVIDIA GeForce GTX 1050 Ti": {
+   "name": "NVIDIA GeForce GTX 1050 Ti",
+   "gpu": "18 %",
+   "mem": "31.5 %",
+   "enc": "0 %",
+   "dec": "9 %",
+   "pstate": "P0",
+   "temp": 44
+  }
+ },
+ "cpu_usages": {
+  "frigate.full_system": {
+   "cpu": "14.2",
+   "mem": "11.5"
+  },
+  "280": {
+   "cpu": "3.1",
+   "cpu_average": "2.9",
+   "mem": "1.9",
+   "cmdline": "frigate.detector.onnx"
+  },
+  "305": {
+   "cpu": "2.4",
+   "cpu_average": "2.2",
+   "mem": "0.4",
+   "cmdline": "ffmpeg -hide_banner -loglevel warning -i rtsp://127.0.0.1:8554/door"
+  }
+ },
+ "processes": {
+  "go2rtc": {
+   "pid": 120
+  },
+  "recording": {
+   "pid": 250
+  },
+  "embeddings": {
+   "pid": 260
+  }
+ },
+ "service": {
+  "uptime": 518400,
+  "version": "0.16.2-4d58206",
+  "latest_version": "0.16.3",
+  "storage": {
+   "/media/frigate/recordings": {
+    "total": 1907348.6,
+    "used": 1548767.1,
+    "free": 358581.5,
+    "mount_type": "xfs"
+   },
+   "/media/frigate/clips": {
+    "total": 1907348.6,
+    "used": 1548767.1,
+    "free": 358581.5,
+    "mount_type": "xfs"
+   },
+   "/tmp/cache": {
+    "total": 1024.0,
+    "used": 41.0,
+    "free": 983.0,
+    "mount_type": "tmpfs"
+   },
+   "/dev/shm": {
+    "total": 512.0,
+    "used": 96.3,
+    "free": 415.7,
+    "mount_type": "tmpfs"
+   }
+  },
+  "temperatures": {},
+  "last_updated": 1798800000
+ }
+}

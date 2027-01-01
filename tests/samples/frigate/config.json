@@ -1,0 +1,40 @@
+{
+ "cameras": {
+  "door": {
+   "name": "door",
+   "enabled": true,
+   "detect": {
+    "enabled": true,
+    "fps": 5
+   }
+  },
+  "driveway": {
+   "name": "driveway",
+   "enabled": true,
+   "detect": {
+    "enabled": true,
+    "fps": 5
+   }
+  },
+  "yard": {
+   "name": "yard",
+   "enabled": true,
+   "detect": {
+    "enabled": true,
+    "fps": 5
+   }
+  },
+  "garage": {
+   "name": "garage",
+   "enabled": true,
+   "detect": {
+    "enabled": true,
+    "fps": 5
+   }
+  }
+ },
+ "mqtt": {
+  "enabled": true
+ },
+ "version": "0.16-0"
+}
