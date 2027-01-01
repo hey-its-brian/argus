@@ -27,6 +27,8 @@ being watched.
 
 from dataclasses import asdict, dataclass, field
 
+import paramiko
+
 from ..net import Problem, client, explain, ssh, ssh_run
 
 __all__ = ["Check", "Context", "Field", "Module", "Node", "Problem", "Section", "client", "explain", "ssh", "ssh_run"]
@@ -115,6 +117,48 @@ def busy_pct(before: tuple[int, int] | None, now: tuple[int, int]) -> float | No
     if not before or now[1] <= before[1] or now[0] < before[0]:
         return None
     return round(100 * (now[0] - before[0]) / (now[1] - before[1]), 1)
+
+
+def script_parts(output: str) -> dict[str, str]:
+    """The output of a script made of "echo @@name; command" steps, cut at its @@name lines."""
+    out, name = {}, None
+    for line in output.splitlines():
+        if line.startswith("@@"):
+            name = line[2:].strip()
+            out[name] = []
+        elif name is not None:
+            out[name].append(line)
+    return {k: "\n".join(v).strip() for k, v in out.items()}
+
+
+def ssh_script(ctx: Context, script: str, what: str, timeout: int = 20) -> str:
+    """Run one script on the SSH connection kept in ctx.state, made from the settings host, port, user and password.
+
+    A connection that died since the last poll is replaced once.
+    """
+    cfg = ctx.cfg
+    for attempt in (1, 2):
+        try:
+            if "ssh" not in ctx.state:
+                ctx.state["ssh"] = ssh(ctx, cfg["host"], int(cfg.get("port") or 22), cfg["user"], cfg.get("password") or "")
+            return ssh_run(ctx, ctx.state["ssh"], script, timeout=timeout).decode(errors="replace")
+        except (paramiko.SSHException, OSError, EOFError) as e:
+            ssh_close(ctx)
+            if attempt == 2:
+                raise Problem(explain(e, f"{what} over SSH")) from None
+            ctx.debug(f"The SSH connection was lost ({e}); connecting again")
+        except Problem:
+            ssh_close(ctx)
+            raise
+    raise Problem(f"{what} over SSH: no connection")  # not reached; the loop returns or raises
+
+
+def ssh_close(ctx: Context) -> None:
+    if c := ctx.state.pop("ssh", None):
+        try:
+            c.close()
+        except Exception:  # noqa: BLE001 - closing a dead connection may fail, and that is fine
+            pass
 
 
 def number(value) -> float | None:

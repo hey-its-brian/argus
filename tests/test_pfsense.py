@@ -1,42 +1,19 @@
 from pathlib import Path
 
-import paramiko
 import pytest
 
 from argus.modules import pfsense
 from argus.net import Problem
-from tests.helpers import fake_ctx
+from tests.helpers import FakeSsh, fake_ctx
 
 SAMPLE = (Path(__file__).parent / "samples" / "pfsense" / "poll.txt").read_text()
 PARTS = pfsense.split(SAMPLE)
 CFG = {"host": "192.168.1.1", "port": 22, "user": "admin", "password": "", "wan": "", "watch": ["dpinger", "unbound"]}
 
 
-class Wire:
-    """Stands in for net.ssh and net.ssh_run: counts connections and answers with the sample."""
-
-    def __init__(self, monkeypatch):
-        self.connects, self.runs, self.output, self.fail_next, self.refuse = 0, [], SAMPLE, 0, False
-        monkeypatch.setattr(pfsense, "ssh", self.ssh)
-        monkeypatch.setattr(pfsense, "ssh_run", self.run)
-
-    def ssh(self, ctx, host, port, user, password=""):
-        if self.refuse:
-            raise Problem(f"{host} refused the SSH login for {user}. Add Argus's public key (SETTINGS > SSH) to that account.")
-        self.connects += 1
-        return type("Conn", (), {"close": lambda self: None})()
-
-    def run(self, ctx, c, command, timeout=60):
-        self.runs.append(command)
-        if self.fail_next:
-            self.fail_next -= 1
-            raise paramiko.SSHException("SSH session not active")
-        return self.output.encode()
-
-
 @pytest.fixture
 def wire(monkeypatch):
-    return Wire(monkeypatch)
+    return FakeSsh(monkeypatch, SAMPLE)
 
 
 def poll(ctx, now):

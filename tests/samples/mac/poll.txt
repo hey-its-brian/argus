@@ -1,0 +1,61 @@
+@@sys
+hw.ncpu: 10
+hw.memsize: 25769803776
+kern.boottime: { sec = 1798119348, usec = 212158 } Thu Dec 24 08:35:48 2026
+hw.model: Mac16,10
+machdep.cpu.brand_string: Apple M4
+@@cpu
+CPU usage: 9.24% user, 12.42% sys, 78.32% idle 
+CPU usage: 10.16% user, 4.49% sys, 85.34% idle 
+@@mem
+System-wide memory free percentage: 41%
+@@disk
+Filesystem   1024-blocks      Used Available Capacity iused      ifree %iused  Mounted on
+/dev/disk3s5   482797652 282754344 173378200    62% 2414484 1733782000    0%   /System/Volumes/Data
+@@net
+Name       Mtu   Network       Address            Ipkts Ierrs     Ibytes    Opkts Oerrs     Obytes  Coll
+lo0        16384 <Link#1>                       1999629     0  374293945  1999629     0  374293945     0
+gif0*      1280  <Link#2>                             0     0          0        0     0          0     0
+stf0*      1280  <Link#3>                             0     0          0        0     0          0     0
+anpi1      1500  <Link#4>    aa:bb:cc:00:00:01        0     0          0        0     0          0     0
+anpi3      1500  <Link#5>    aa:bb:cc:00:00:02        0     0          0        0     0          0     0
+anpi0      1500  <Link#6>    aa:bb:cc:00:00:03        0     0          0        0     0          0     0
+en0        1500  <Link#7>    aa:bb:cc:00:00:04 30401255     0 29261557449  9969783     0 1816809283     0
+en0        1500  192.168.1     192.168.1.98    30401255     - 29261557449  9969783     - 1816809283     -
+en5        1500  <Link#8>    aa:bb:cc:00:00:05        0     0          0        0     0          0     0
+en6        1500  <Link#9>    aa:bb:cc:00:00:06        0     0          0        0     0          0     0
+en7        1500  <Link#10>   aa:bb:cc:00:00:07        0     0          0        0     0          0     0
+en2        1500  <Link#11>   aa:bb:cc:00:00:08        0     0          0        0     0          0     0
+en3        1500  <Link#12>   aa:bb:cc:00:00:09        0     0          0        0     0          0     0
+en4        1500  <Link#13>   aa:bb:cc:00:00:0a        0     0          0        0     0          0     0
+bridge0    1500  <Link#16>   aa:bb:cc:00:00:08        0     0          0        0     0          0     0
+ap1        1500  <Link#14>   aa:bb:cc:00:00:0b        0     0          0        0     0          0     0
+en1        1500  <Link#15>   aa:bb:cc:00:00:0c  5468518     0 2078319277   523532     0  168056239     0
+utun0      1380  <Link#19>                            0     0          0      491     0      93705     0
+awdl0      1500  <Link#17>   aa:bb:cc:00:00:0d    12603     0    7478730    14396     0    3776565     0
+llw0       1500  <Link#18>   aa:bb:cc:00:00:0d     1255     0    1190433      903     0     100152     0
+nan0*      1500  <Link#20>   aa:bb:cc:00:00:0e        0     0          0        7     0       1132     0
+utun1      2000  <Link#21>                            0     0          0      491     0      93705     0
+utun2      1000  <Link#22>                            0     0          0      490     0      93645     0
+utun3      1500  <Link#23>                            0     0          0        1     0        100     0
+utun4      1380  <Link#24>                           56     0      14012       34     0       5709     0
+utun5      1380  <Link#25>                           66     0      16386       38     0       5693     0
+utun6      1380  <Link#26>                            0     0          0      490     0      93645     0
+utun7      1380  <Link#27>                            0     0          0      490     0      93645     0
+@@therm
+Note: No thermal warning level has been recorded
+Note: No performance warning level has been recorded
+Note: No CPU power status has been recorded
+@@ps
+ %CPU %MEM COMM
+ 27.0  0.5 WindowServer
+ 25.4  0.7 BambuStudio
+ 14.9  3.2 Claude Helper (Renderer)
+  9.2  2.0 Claude
+  7.4  0.9 Brave Browser
+@@route
+  interface: en0
+@@os
+27.0.1
+@@power
+sudo: a password is required

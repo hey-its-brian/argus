@@ -8,10 +8,9 @@ itself (an account without the right to read the firewall state, for example) wi
 
 import re
 
-import paramiko
-
-from ..net import Problem, explain, ssh, ssh_run
-from .base import Check, Field, Module, Node, Section, ago, busy_pct, speed
+from ..net import Problem
+from .base import Check, Field, Module, Node, Section, ago, busy_pct, speed, ssh_close, ssh_script
+from .base import script_parts as split
 
 PARTS = {
     "cpu": "sysctl -n kern.cp_time",
@@ -33,18 +32,6 @@ NOT_TRAFFIC = re.compile(r"^(lo|enc|pflog|pfsync)\d+$")
 LOSS_WARN, LOSS_CRIT, STATES_WARN = 5, 50, 80
 
 # ---- Reading text: pure functions ------------------------------------------
-
-
-def split(output: str) -> dict[str, str]:
-    """The script's output, cut at its @@name lines."""
-    out, name = {}, None
-    for line in output.splitlines():
-        if line.startswith("@@"):
-            name = line[2:].strip()
-            out[name] = []
-        elif name is not None:
-            out[name].append(line)
-    return {k: "\n".join(v).strip() for k, v in out.items()}
 
 
 def cp_time(text: str) -> tuple[int, int] | None:
@@ -157,33 +144,13 @@ The first connection remembers the firewall's host key. If you reinstall pfSense
 SETTINGS > SSH."""
 
     def _run(self, ctx) -> dict[str, str]:
-        """Run the script on the kept connection. A dead connection is replaced once."""
-        cfg = ctx.cfg
-        for attempt in (1, 2):
-            try:
-                if "ssh" not in ctx.state:
-                    ctx.state["ssh"] = ssh(ctx, cfg["host"], int(cfg.get("port") or 22), cfg["user"], cfg.get("password") or "")
-                text = ssh_run(ctx, ctx.state["ssh"], SCRIPT, timeout=20).decode(errors="replace")
-                break
-            except (paramiko.SSHException, OSError, EOFError) as e:
-                self.close(ctx)
-                if attempt == 2:
-                    raise Problem(explain(e, "pfSense over SSH")) from None
-                ctx.debug(f"The SSH connection was lost ({e}); connecting again")
-            except Problem:
-                self.close(ctx)
-                raise
-        parts = split(text)
+        parts = split(ssh_script(ctx, SCRIPT, "pfSense"))
         if "cpu" not in parts or "net" not in parts:
             raise Problem("The answer was not understood: this does not look like a pfSense shell. Check the address and the user.")
         return parts
 
     def close(self, ctx):
-        if c := ctx.state.pop("ssh", None):
-            try:
-                c.close()
-            except Exception:  # noqa: BLE001 - closing a dead connection may fail, and that is fine
-                pass
+        ssh_close(ctx)
 
     def test(self, ctx):
         try:

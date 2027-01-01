@@ -4,8 +4,12 @@ import tempfile
 from pathlib import Path
 from types import SimpleNamespace
 
+import paramiko
+
 from argus.db import DB
+from argus.modules import base
 from argus.modules.base import Context, Module, Node
+from argus.net import Problem
 from argus.secrets import Box
 
 
@@ -64,3 +68,25 @@ class FakeModule(Module):
 
     def close(self, ctx):
         self.closed += 1
+
+
+class FakeSsh:
+    """Stands in for the SSH connection behind base.ssh_script: counts connections and answers with `output`."""
+
+    def __init__(self, monkeypatch, output: str):
+        self.connects, self.runs, self.output, self.fail_next, self.refuse = 0, [], output, 0, False
+        monkeypatch.setattr(base, "ssh", self.ssh)
+        monkeypatch.setattr(base, "ssh_run", self.run)
+
+    def ssh(self, ctx, host, port, user, password=""):
+        if self.refuse:
+            raise Problem(f"{host} refused the SSH login for {user}. Add Argus's public key (SETTINGS > SSH) to that account.")
+        self.connects += 1
+        return type("Conn", (), {"close": lambda self: None})()
+
+    def run(self, ctx, c, command, timeout=60):
+        self.runs.append(command)
+        if self.fail_next:
+            self.fail_next -= 1
+            raise paramiko.SSHException("SSH session not active")
+        return self.output.encode()
