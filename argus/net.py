@@ -2,6 +2,9 @@
 
 import base64
 import io
+import os
+import socket
+import struct
 import time
 
 import httpx
@@ -136,6 +139,41 @@ def ssh_run(ctx, c: paramiko.SSHClient, command: str, timeout: int = 60) -> byte
     if code != 0:
         raise Problem(f"The command '{command}' failed: {err.read().decode(errors='replace').strip() or f'exit code {code}'}")
     return data
+
+
+# ---- DNS -------------------------------------------------------------------
+
+
+def dns_query(name: str, ident: int) -> bytes:
+    """A DNS question for the A record of a name, with recursion asked for."""
+    labels = b"".join(bytes([len(part)]) + part for part in name.strip(".").encode("ascii").split(b"."))
+    return struct.pack(">HHHHHH", ident, 0x0100, 1, 0, 0, 0) + labels + b"\0" + struct.pack(">HH", 1, 1)
+
+
+def dns_rcode(packet: bytes, ident: int) -> int:
+    """The response code of a DNS answer: 0 is NOERROR, 2 SERVFAIL, 3 NXDOMAIN, 5 REFUSED."""
+    if len(packet) < 12:
+        raise Problem("The DNS answer was cut short")
+    got, flags = struct.unpack(">HH", packet[:4])
+    if got != ident or not flags & 0x8000:
+        raise Problem("The DNS answer does not belong to the question")
+    return flags & 0x000F
+
+
+def dns_lookup(server: str, name: str, timeout: float = 3.0, port: int = 53) -> tuple[int, float]:
+    """Ask a DNS server for a name over UDP. Returns the response code and the milliseconds it took.
+
+    Raises OSError (TimeoutError included) when there is no answer, and Problem when the answer is not one.
+    """
+    ident = int.from_bytes(os.urandom(2), "big")
+    family, kind, proto, _, address = socket.getaddrinfo(server, port, type=socket.SOCK_DGRAM)[0]
+    with socket.socket(family, kind, proto) as s:
+        s.settimeout(timeout)
+        started = time.monotonic()
+        s.connect(address)  # on UDP this only means: take answers from this server alone
+        s.send(dns_query(name, ident))
+        code = dns_rcode(s.recv(512), ident)
+    return code, round((time.monotonic() - started) * 1000, 1)
 
 
 def basic(user: str, password: str) -> str:

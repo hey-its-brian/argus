@@ -1,0 +1,29 @@
+{
+ "sensors": {
+  "list": [
+   {
+    "name": "cpu_thermal",
+    "path": "hwmon0",
+    "source": "devices/virtual/thermal/thermal_zone0",
+    "temps": [
+     {
+      "name": null,
+      "value": 39.92,
+      "max": null,
+      "crit": null,
+      "sensor": "temp1"
+     }
+    ]
+   },
+   {
+    "name": "rpi_volt",
+    "path": "hwmon1",
+    "source": "devices/platform/soc/soc:firmware/raspberrypi-hwmon",
+    "temps": []
+   }
+  ],
+  "cpu_temp": 39.92,
+  "hot_limit": 60,
+  "unit": "C"
+ }
+}

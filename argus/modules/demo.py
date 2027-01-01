@@ -152,7 +152,7 @@ class PiHole(Demo):
                      "dns_ms": mix(now, "ph-ms", 14, 46, 500)},
             checks=[Check("dns", "ok", "DNS lookups are answered"), Check("blocking", "ok", "Blocking is on"),
                     Check("update", "notice", "Pi-hole 6.7 is available (this is 6.4.3)")],
-            sections=[Section("TODAY", "kv", rows=[["Queries", f"{queries:,}"], ["Blocked", f"{blocked:.1f}%"], ["Clients", "27"],
+            sections=[Section("LAST 24 HOURS", "kv", rows=[["Queries", f"{queries:,}"], ["Blocked", f"{blocked:.1f}%"], ["Clients", "27"],
                                                    ["Domains on lists", "412,906"], ["Lists updated", "2 days ago"], ["Blocking", "On"]])],
         )]
 
