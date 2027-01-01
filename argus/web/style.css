@@ -257,6 +257,8 @@ td.sp > span { position: relative; text-shadow: 0 0 6px var(--panel), 0 0 2px va
 .limit { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; }
 .limit .lab { width: 124px; } .limit input[type=number] { width: 92px; } .limit label { color: var(--label); }
 form:has(.limit) { max-width: 860px; }
+.quiet { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 10px 12px; background: #04050a; border: 1px solid var(--line); }
+.quiet label { color: var(--label); }
 
 @media (max-width: 1000px) { table.grid th, table.grid td { padding-left: 5px; padding-right: 5px; } td.sp { min-width: 56px; } .sys { gap: 8px; } }
 @media (max-width: 1180px) { .tiles { grid-template-columns: repeat(3, 1fr); } .dash { grid-template-columns: minmax(0, 1fr); } }

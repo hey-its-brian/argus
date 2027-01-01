@@ -1,4 +1,6 @@
 import { dashboard } from "./dashboard.js";
+import { events } from "./events.js";
+import { settings } from "./settings.js";
 import { systems } from "./systems.js";
 import { $, api, app, applyLook, fmt, h, icon, page, plural, section } from "./ui.js";
 
@@ -7,7 +9,7 @@ import { $, api, app, applyLook, fmt, h, icon, page, plural, section } from "./u
 let view = null;        // { refresh, leave } of the page being shown
 let stopDecode = () => {};
 const NAV = [["", "DASHBOARD"], ["systems", "SYSTEMS"], ["events", "EVENTS"], ["settings", "SETTINGS"]];
-const PAGES = { "": dashboard, systems };
+const PAGES = { "": dashboard, systems, events, settings };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 const go = (path) => { location.hash = `#/${path}`; };
 const brand = (tag, props) => h(tag, props, "ARGUS", h("b", "//"));
@@ -23,7 +25,7 @@ function drawBar() {
     h("div.stats",
       O.demo && h("span.stat.warn", { title: "These are made-up systems. Start Argus without ARGUS_DEMO to watch real ones." }, "DEMO"),
       h("a.stat", { href: "#/", class: cls, title: "The worst status among the systems that are on" }, icon("apps"), word),
-      h("a.stat", { href: "#/", class: O.problems.length ? (O.status === "crit" ? "bad" : "warn") : "idle", title: "Open problems" }, icon("alert"), String(O.problems.length))),
+      h("a.stat", { href: "#/events/notice", class: O.problems.length ? (O.status === "crit" ? "bad" : "warn") : "idle", title: "Open problems. Click for the events behind them." }, icon("alert"), String(O.problems.length))),
   ));
 }
 
