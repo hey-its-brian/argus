@@ -92,8 +92,9 @@ def test_overview_shape(web, core):
     ]
     core.poll("fake")
     o = web.get("/api/overview").json()
-    assert set(o) == {"now", "version", "status", "demo", "problems", "systems", "internet", "power", "recent"}
+    assert set(o) == {"now", "version", "status", "demo", "accent", "problems", "systems", "internet", "power", "recent"}
     assert o["status"] == "crit" and o["internet"] is None and o["demo"] is False
+    assert o["accent"] == 0  # the menu bar app takes its colors from here
     assert [(s["id"], s["state"]) for s in o["systems"]] == [("fake", "crit"), ("firewall", "off"), ("login", "off")]
     fake = o["systems"][0]
     assert set(fake) == {"id", "type", "name", "icon", "hotkey", "enabled", "state", "nodes"}

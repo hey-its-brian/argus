@@ -253,7 +253,7 @@ class App:
         ]
         recent = self.db.all("SELECT ts, level, system, message FROM logs WHERE level >= 30 ORDER BY id DESC LIMIT 12")
         return {
-            "now": now, "version": __version__, "status": ("ok", "warn", "crit")[worst], "demo": self.demo,
+            "now": now, "version": __version__, "status": ("ok", "warn", "crit")[worst], "demo": self.demo, "accent": self.db.get("accent", 0),
             "problems": problems, "systems": systems, "internet": internet,
             "power": {"watts": round(sum(p["watts"] for p in parts), 1), "parts": parts},
             "recent": [r | {"level": LOG_NAMES[r["level"]]} for r in recent],
