@@ -1,0 +1,63 @@
+@@cpu
+184467 1200 96333 8000 9710000
+@@mem
+hw.pagesize: 4096
+vm.stats.vm.v_page_count: 2000000
+vm.stats.vm.v_free_count: 1300000
+vm.stats.vm.v_inactive_count: 240000
+vm.stats.vm.v_laundry_count: 20000
+sysctl: unknown oid 'vm.stats.vm.v_cache_count'
+@@boot
+{ sec = 1789123456, usec = 654321 } Fri Sep 11 04:44:16 2026
+@@temp
+dev.cpu.0.temperature: 51.0C
+dev.cpu.1.temperature: 53.0C
+hw.acpi.thermal.tz0.temperature: 27.9C
+@@disk
+Filesystem            1024-blocks    Used     Avail Capacity  Mounted on
+pfSense/ROOT/default     26214400 2883584  23330816    11%    /
+@@net
+Name    Mtu Network       Address              Ipkts Ierrs Idrop     Ibytes    Opkts Oerrs     Obytes  Coll
+igb0   1500 <Link#1>      00:11:22:33:44:01 52000000     0     0 61000000000 31000000     0 9000000000     0
+igb0      - fe80::%igb0/6 fe80::211:22ff:fe  1000     -     -     100000     1200     -     130000     -
+igb0      - 203.0.113.0/2 203.0.113.77    51000000     -     - 60000000000 30000000     -  8900000000     -
+igb1   1500 <Link#2>      00:11:22:33:44:02 31000000     0     0 9500000000 52000000     0 62000000000     0
+igb1      - 192.168.1.0/2 192.168.1.1     30000000     -     -  9400000000 51000000     - 61000000000     -
+igb2*  1500 <Link#3>      00:11:22:33:44:03        0     0     0          0        0     0          0     0
+lo0   16384 <Link#4>      lo0                  90000     0     0   12000000    90000     0   12000000     0
+enc0   1536 <Link#5>      enc0                     0     0     0          0        0     0          0     0
+pflog0 33160 <Link#6>     pflog0                   0     0     0          0   400000     0   50000000     0
+igb1.20 1500 <Link#8>     00:11:22:33:44:02  4000000     0     0  700000000  5000000     0 2100000000     0
+tun_wg0 1420 <Link#9>     tun_wg0              80000     0     0   20000000    90000     0   95000000     0
+@@route
+   route to: 0.0.0.0
+destination: 0.0.0.0
+       mask: 0.0.0.0
+    gateway: 203.0.113.1
+        fib: 0
+  interface: igb0
+      flags: <UP,GATEWAY,DONE,STATIC>
+@@pfinfo
+Status: Enabled for 112 days 03:10:11           Debug: Urgent
+
+State Table                          Total             Rate
+  current entries                     3945
+  searches                       998877665          103.1/s
+  inserts                         12345678            1.3/s
+  removals                        12341733            1.3/s
+@@pflimits
+states        hard limit   400000
+src-nodes     hard limit   400000
+frags         hard limit     5000
+table-entries hard limit   400000
+@@gateways
+WAN_DHCP 10423 812 0
+WAN_DHCP6 18200 1500 2
+@@services
+1234 /usr/local/sbin/unbound -c /var/unbound/unbound.conf
+2345 /usr/local/bin/dpinger -S -r 0 -i WAN_DHCP -B 203.0.113.77 -p /var/run/dpinger_WAN_DHCP.pid
+3456 /usr/local/sbin/dhcpd -user dhcpd -group _dhcp -chroot /var/dhcpd -cf /etc/dhcpd.conf igb1
+4567 /usr/local/sbin/ntpd -g -c /var/etc/ntpd.conf -p /var/run/ntpd.pid
+@@wg
+tun_wg0	AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcdefg=	1798816000
+tun_wg0	ZyXwVuTsRqPoNmLkJiHgFeDcBa9876543210zyxwvut=	0

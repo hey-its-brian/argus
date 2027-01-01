@@ -11,7 +11,7 @@ import subprocess
 from pathlib import Path
 
 from ..net import Problem
-from .base import Check, Field, Module, Node, Section
+from .base import Check, Field, Module, Node, Section, busy_pct
 
 CPU_SENSORS = ("coretemp", "k10temp", "zenpower")
 NVIDIA = ["nvidia-smi", "--query-gpu=utilization.gpu,temperature.gpu,power.draw,fan.speed,memory.used,memory.total", "--format=csv,noheader,nounits"]
@@ -35,10 +35,7 @@ def cpu_busy_total(text: str) -> tuple[int, int]:
     raise Problem("The answer was not understood: /proc/stat has no cpu line")
 
 
-def cpu_pct(before: tuple[int, int] | None, now: tuple[int, int]) -> float | None:
-    if not before or now[1] <= before[1] or now[0] < before[0]:
-        return None
-    return round(100 * (now[0] - before[0]) / (now[1] - before[1]), 1)
+cpu_pct = busy_pct
 
 
 def meminfo(text: str) -> dict[str, int]:

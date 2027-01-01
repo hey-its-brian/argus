@@ -110,6 +110,21 @@ class Context:
         return (value - old) / (now - then)
 
 
+def busy_pct(before: tuple[int, int] | None, now: tuple[int, int]) -> float | None:
+    """CPU use between two readings of (busy ticks, all ticks). None on the first reading or after a reboot."""
+    if not before or now[1] <= before[1] or now[0] < before[0]:
+        return None
+    return round(100 * (now[0] - before[0]) / (now[1] - before[1]), 1)
+
+
+def ago(seconds: float) -> str:
+    seconds = max(0, int(seconds))
+    for size, unit in ((86400, "d"), (3600, "h"), (60, "min")):
+        if seconds >= size:
+            return f"{seconds // size} {unit} ago"
+    return f"{seconds} s ago"
+
+
 class Module:
     type = ""
     name = ""
