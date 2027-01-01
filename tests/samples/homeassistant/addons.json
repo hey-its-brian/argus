@@ -1,0 +1,36 @@
+{
+ "addons": [
+  {
+   "name": "Mosquitto broker",
+   "slug": "core_mosquitto",
+   "state": "started",
+   "version": "6.5.1",
+   "version_latest": "6.5.1",
+   "update_available": false
+  },
+  {
+   "name": "ESPHome",
+   "slug": "5c53de3b_esphome",
+   "state": "started",
+   "version": "2026.12.0",
+   "version_latest": "2026.12.2",
+   "update_available": true
+  },
+  {
+   "name": "Terminal & SSH",
+   "slug": "core_ssh",
+   "state": "started",
+   "version": "9.17.0",
+   "version_latest": "9.17.0",
+   "update_available": false
+  },
+  {
+   "name": "Studio Code Server",
+   "slug": "a0d7b954_vscode",
+   "state": "stopped",
+   "version": "5.19.3",
+   "version_latest": "5.19.3",
+   "update_available": false
+  }
+ ]
+}

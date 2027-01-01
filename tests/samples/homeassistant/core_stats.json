@@ -1,0 +1,10 @@
+{
+ "cpu_percent": 2.4,
+ "memory_usage": 912261120,
+ "memory_limit": 4025327616,
+ "memory_percent": 22.66,
+ "network_rx": 0,
+ "network_tx": 0,
+ "blk_read": 0,
+ "blk_write": 0
+}

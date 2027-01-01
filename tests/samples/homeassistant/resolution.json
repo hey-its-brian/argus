@@ -1,0 +1,12 @@
+{
+ "unsupported": [],
+ "unhealthy": [],
+ "suggestions": [],
+ "issues": [],
+ "checks": [
+  {
+   "enabled": true,
+   "slug": "free_space"
+  }
+ ]
+}

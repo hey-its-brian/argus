@@ -1,0 +1,14 @@
+{
+ "chassis": "embedded",
+ "deployment": "production",
+ "disk_free": 20.7,
+ "disk_total": 28.0,
+ "disk_used": 7.3,
+ "disk_life_time": 10.0,
+ "hostname": "homeassistant",
+ "kernel": "6.12.20-haos",
+ "operating_system": "Home Assistant OS 14.1",
+ "boot_timestamp": 1797573600000000,
+ "startup_time": 4.1,
+ "timezone": "America/Chicago"
+}

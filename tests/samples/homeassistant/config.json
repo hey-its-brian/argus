@@ -1,0 +1,15 @@
+{
+ "version": "2026.12.3",
+ "state": "RUNNING",
+ "location_name": "Home",
+ "time_zone": "America/Chicago",
+ "safe_mode": false,
+ "recovery_mode": false,
+ "components": [
+  "backup",
+  "hassio",
+  "mqtt",
+  "systemmonitor",
+  "update"
+ ]
+}

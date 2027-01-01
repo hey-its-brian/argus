@@ -1,0 +1,160 @@
+[
+ {
+  "entity_id": "sensor.system_monitor_processor_use",
+  "state": "7",
+  "attributes": {
+   "unit_of_measurement": "%",
+   "friendly_name": "System Monitor Processor use"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.system_monitor_memory_usage",
+  "state": "43.5",
+  "attributes": {
+   "unit_of_measurement": "%",
+   "friendly_name": "System Monitor Memory usage"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.system_monitor_processor_temperature",
+  "state": "51.2",
+  "attributes": {
+   "unit_of_measurement": "°C",
+   "device_class": "temperature"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.system_monitor_last_boot",
+  "state": "2026-12-18T06:00:00+00:00",
+  "attributes": {
+   "device_class": "timestamp"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.rack_plug_power",
+  "state": "86.4",
+  "attributes": {
+   "unit_of_measurement": "W",
+   "device_class": "power",
+   "friendly_name": "Rack plug Power"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.solar_power",
+  "state": "1.25",
+  "attributes": {
+   "unit_of_measurement": "kW",
+   "device_class": "power",
+   "friendly_name": "Solar Power"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.printer_plug_power",
+  "state": "unavailable",
+  "attributes": {
+   "unit_of_measurement": "W",
+   "device_class": "power",
+   "friendly_name": "Printer plug Power"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.rack_plug_energy",
+  "state": "412.7",
+  "attributes": {
+   "unit_of_measurement": "kWh",
+   "device_class": "energy"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "light.garage_bench",
+  "state": "unavailable",
+  "attributes": {
+   "friendly_name": "Garage bench"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sensor.attic_temperature",
+  "state": "unavailable",
+  "attributes": {
+   "device_class": "temperature"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "switch.printer_plug",
+  "state": "unavailable",
+  "attributes": {},
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "light.office",
+  "state": "on",
+  "attributes": {
+   "friendly_name": "Office"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "sun.sun",
+  "state": "below_horizon",
+  "attributes": {},
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "update.home_assistant_core_update",
+  "state": "on",
+  "attributes": {
+   "installed_version": "2026.12.3",
+   "latest_version": "2027.1.0",
+   "title": "Home Assistant Core",
+   "friendly_name": "Home Assistant Core Update"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "update.esphome_update",
+  "state": "on",
+  "attributes": {
+   "installed_version": "2026.12.0",
+   "latest_version": "2026.12.2",
+   "title": "ESPHome",
+   "friendly_name": "ESPHome Update"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ },
+ {
+  "entity_id": "update.home_assistant_operating_system_update",
+  "state": "off",
+  "attributes": {
+   "installed_version": "14.1",
+   "latest_version": "14.1",
+   "title": "Home Assistant Operating System"
+  },
+  "last_changed": "2026-12-31T20:00:00+00:00",
+  "last_updated": "2026-12-31T20:00:00+00:00"
+ }
+]
