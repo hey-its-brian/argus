@@ -26,7 +26,8 @@ def jitter(now: float, salt: str, spread: float, step: int = 30) -> float:
 def mix(now: float, salt: str, low: float, high: float, period: float = 3600, spread: float = 0.08) -> float:
     span = high - low
     value = wave(now, period, low, high, jitter(0, salt, 0.5)) + jitter(now, salt, span * spread)
-    return round(max(low - span * 0.1, min(high + span * 0.1, value)), 1)
+    floor = max(low - span * 0.1, 0.0) if low >= 0 else low - span * 0.1  # a rate or a percentage never dips under zero
+    return round(max(floor, min(high + span * 0.1, value)), 1)
 
 
 def mbit(n: float) -> float:

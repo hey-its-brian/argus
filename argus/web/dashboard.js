@@ -1,5 +1,5 @@
 import { spark } from "./charts.js";
-import { POWER_SOURCES, app, fmt, h, icon, logLines, page, plural, section, state } from "./ui.js";
+import { POWER_SOURCES, app, fmt, h, icon, keyed, logLines, page, plural, section, state } from "./ui.js";
 
 const dash = () => h("span.label", "-");
 
@@ -44,7 +44,7 @@ function verdict(O) {
 }
 
 export function dashboard() {
-  const time = h("div.clock"), date = h("div.day"), rest = h("div"), right = h("div");
+  const time = h("div.clock"), date = h("div.day"), rest = h("div"), right = h("div"), tbody = h("tbody"), recent = h("div");
   const tickClock = () => {
     const now = Date.now() / 1000;
     time.replaceChildren(fmt.clock(now), h("small", fmt.date(now, { second: "2-digit" }).padStart(2, "0")));
@@ -53,7 +53,8 @@ export function dashboard() {
   const kv = (label, value, cls = "label") => h("div.kv", h("span", label), h("span", { class: cls }, value));
   const refresh = () => {
     const O = app.O, [big, cls, small] = verdict(O), net = O.internet, loss = net?.loss_pct ?? 0;
-    rest.replaceChildren(
+    const sig = JSON.stringify([big, cls, small, net, O.power, O.problems.map((p) => [p.id, p.message, fmt.span(O.now - p.opened)])]);
+    if (sig !== rest.dataset.sig) rest.replaceChildren(
       h("section", h("h2", "STATUS"), h("div.verdict", { class: cls }, big), h("p.label", small)),
       h("section", h("h2", "INTERNET"), net ? [
         net.latency_ms != null && kv("Gateway", `${Math.round(net.latency_ms)} ms`),
@@ -71,18 +72,19 @@ export function dashboard() {
           h("div.kv", h("span", p.name), h("span.label", fmt.span(O.now - p.opened))), h("p", p.message)))
         : h("p.label", "None")),
     );
-    const rows = O.systems.flatMap((sys) => (sys.nodes.length
-      ? sys.nodes.map((n) => row(sys, n, n.id !== sys.id))
-      : [row(sys, { id: sys.id, name: sys.name, icon: sys.icon, state: sys.state, headline: sys.state === "setup" ? "Open it to finish setting it up" : sys.state === "waiting" ? "Waiting for the first answer" : "", metrics: {} }, false)]));
-    right.replaceChildren(
-      h("div.panel.cut.tab", section("SYSTEM STATUS"), h("div.scroll", h("table.grid",
-        h("thead", h("tr", h("th", "System"), h("th", "Status"), h("th.num", "CPU"), h("th.num", "RAM"), h("th.num", "Disk"), h("th.num", "Temp"),
-          h("th.num", "Net in/out"), h("th.num.wide", "Power"), h("th.num.wide", "Up"))),
-        h("tbody", rows)))),
-      h("div.panel.cut.tab", section("RECENT NOTICES AND WARNINGS"),
-        O.recent.length ? logLines(O.recent) : h("p.empty", "Nothing out of the ordinary has happened yet.")),
-    );
+    rest.dataset.sig = sig;
+    const waiting = (sys) => ({ id: sys.id, name: sys.name, icon: sys.icon, state: sys.state, metrics: {},
+      headline: sys.state === "setup" ? "Open it to finish setting it up" : sys.state === "waiting" ? "Waiting for the first answer" : "" });
+    const items = O.systems.flatMap((sys) => (sys.nodes.length ? sys.nodes : [waiting(sys)]).map((n) => ({ sys: { id: sys.id, enabled: sys.enabled }, n, sub: n.id !== sys.id, age: n.stale ? Math.floor(O.now / 30) : 0 })));
+    keyed(tbody, items, (it) => it.n.id, (it) => row(it.sys, it.n, it.sub));
+    recent.replaceChildren(O.recent.length ? logLines(O.recent) : h("p.empty", "Nothing out of the ordinary has happened yet."));
   };
+  right.append(
+    h("div.panel.cut.tab", section("SYSTEM STATUS"), h("div.scroll", h("table.grid",
+      h("thead", h("tr", h("th", "System"), h("th", "Status"), h("th.num", "CPU"), h("th.num", "RAM"), h("th.num", "Disk"), h("th.num", "Temp"),
+        h("th.num", "Net in/out"), h("th.num.wide", "Power"), h("th.num.wide", "Up"))),
+      tbody))),
+    h("div.panel.cut.tab", section("RECENT NOTICES AND WARNINGS"), recent));
   page(h("div.head", h("h1", "// DASHBOARD"), h("span.label", "Each number has the last hour drawn behind it. A dash means the system cannot report that.")),
     h("div.dash", h("div.livep.cut.tab", time, date, rest), right));
   tickClock(); refresh();

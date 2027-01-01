@@ -1,4 +1,5 @@
 import { dashboard } from "./dashboard.js";
+import { systems } from "./systems.js";
 import { $, api, app, applyLook, fmt, h, icon, page, plural, section } from "./ui.js";
 
 /* ---- Shell -------------------------------------------------------------- */
@@ -6,7 +7,7 @@ import { $, api, app, applyLook, fmt, h, icon, page, plural, section } from "./u
 let view = null;        // { refresh, leave } of the page being shown
 let stopDecode = () => {};
 const NAV = [["", "DASHBOARD"], ["systems", "SYSTEMS"], ["events", "EVENTS"], ["settings", "SETTINGS"]];
-const PAGES = { "": dashboard };
+const PAGES = { "": dashboard, systems };
 const route = () => location.hash.replace(/^#\/?/, "").split("/").map(decodeURIComponent);
 const go = (path) => { location.hash = `#/${path}`; };
 const brand = (tag, props) => h(tag, props, "ARGUS", h("b", "//"));

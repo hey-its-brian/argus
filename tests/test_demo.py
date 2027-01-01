@@ -70,3 +70,11 @@ def test_demo_shows_at_least_one_open_problem_after_hold(demo):
     (problem,) = demo.tracker.open()
     assert problem["status"] == "crit" and "no video" in problem["message"]
     assert demo.overview()["status"] == "crit"
+
+
+def test_demo_rates_are_never_negative(demo):
+    for module in demo.modules.values():
+        for minute in range(0, 24 * 60, 7):
+            for node in module.at(1_800_000_000 + minute * 60):
+                bad = {k: v for k, v in node.metrics.items() if k.endswith(("_bps", "_pct", "_w")) and v < 0}
+                assert not bad, f"{node.name} at minute {minute}: {bad}"

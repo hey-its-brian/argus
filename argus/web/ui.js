@@ -83,6 +83,30 @@ export function applyLook(o) {
   document.documentElement.dataset.effects = o.effects ? "on" : "off";
 }
 
+/**
+ * Redraw a list, leaving alone every child whose data did not change. A refresh that rebuilt everything
+ * would swallow a click that was halfway done and drop the keyboard focus.
+ */
+export function keyed(parent, items, key, make) {
+  const old = new Map([...parent.children].map((el) => [el.dataset.k, el]));
+  const next = items.map((it) => {
+    const k = String(key(it)), sig = JSON.stringify(it), was = old.get(k);
+    if (was && was.dataset.sig === sig) return was;
+    const el = make(it);
+    el.dataset.k = k; el.dataset.sig = sig;
+    return el;
+  });
+  const same = next.length === parent.children.length && next.every((el, i) => el.dataset.k === parent.children[i].dataset.k);
+  if (!same) { parent.replaceChildren(...next); return; }
+  next.forEach((el, i) => {
+    const was = parent.children[i];
+    if (was === el) return;
+    const focused = was.contains(document.activeElement);
+    was.replaceWith(el);
+    if (focused) (el.matches("a, button") ? el : el.querySelector("a, button"))?.focus();
+  });
+}
+
 export const page = (...kids) => { $("main").replaceChildren(...kids.flat().filter(Boolean)); };
 export const section = (title) => h("div.sec", h("h2", `// ${title}`));
 export const plural = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;

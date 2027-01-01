@@ -54,7 +54,7 @@ const RANGES = { "1h": 3600, "24h": 86400, "7d": 7 * 86400, "30d": 30 * 86400 };
  * from lowest to highest, with a value axis, a time axis and a readout that follows the pointer.
  */
 export function graph(points, { name, range = "1h", now = Date.now() / 1000 } = {}) {
-  const W = 600, H = 190, L = 62, R = 12, T = 24, B = 24, kind = metric.kind(name), say = (v) => metric.text(name, v);
+  const W = 420, H = 170, L = 60, R = 10, T = 24, B = 22, kind = metric.kind(name), say = (v) => metric.text(name, v);
   const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, class: "graph", role: "img", "aria-label": `${metric.title(name)} over the last ${range}` });
   const from = now - RANGES[range], readout = s("text", { x: W - R, y: 14, class: "read", "text-anchor": "end" });
   svg.append(readout);
@@ -69,7 +69,7 @@ export function graph(points, { name, range = "1h", now = Date.now() / 1000 } = 
     if (lo >= 0 && lo < hi * 0.6) lo = 0;
     if (hi - lo < Math.abs(hi) * 0.05 || hi === lo) { const pad = Math.max(Math.abs(hi) * 0.05, 0.5); lo -= lo === 0 ? 0 : pad; hi += pad; }
   }
-  const marks = ticks(lo, hi);
+  const marks = ticks(lo, hi, 3);
   lo = marks[0]; hi = marks.at(-1);
   const x = (ts) => L + ((ts - from) / (now - from)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
   for (const v of marks) {
