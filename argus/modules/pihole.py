@@ -14,7 +14,7 @@ import re
 import httpx
 
 from ..net import Problem, client, dns_lookup, explain
-from .base import Check, Field, Module, Node, Section, ago
+from .base import Check, Field, Module, Node, Section, ago, number
 
 LOOKUP_EVERY = 300
 LISTS_OLD = 14 * 86400
@@ -30,10 +30,6 @@ def address(url: str) -> str:
     url = url.strip().rstrip("/")
     url = url.removesuffix("/admin")
     return url if "://" in url else f"http://{url}"
-
-
-def number(value) -> float | None:
-    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
 
 
 def temperature(sensors: dict) -> float | None:

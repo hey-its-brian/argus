@@ -1,0 +1,91 @@
+{
+ "errorCode": 0,
+ "msg": "Success.",
+ "result": {
+  "totalRows": 5,
+  "currentPage": 1,
+  "currentSize": 100,
+  "data": [
+   {
+    "mac": "AA-BB-CC-00-01-01",
+    "name": "unraid",
+    "hostName": "Tower",
+    "ip": "192.168.1.155",
+    "wireless": false,
+    "connectDevType": "switch",
+    "switchMac": "AA-BB-CC-00-00-01",
+    "switchName": "SWITCH",
+    "port": 3,
+    "activity": 5200,
+    "trafficDown": 1000,
+    "trafficUp": 2000,
+    "uptime": 90000
+   },
+   {
+    "mac": "AA-BB-CC-00-01-02",
+    "name": "camera door",
+    "ip": "192.168.20.11",
+    "wireless": false,
+    "connectDevType": "switch",
+    "switchMac": "AA-BB-CC-00-00-01",
+    "switchName": "SWITCH",
+    "port": 4,
+    "activity": 800000,
+    "uptime": 90000
+   },
+   {
+    "mac": "AA-BB-CC-00-01-03",
+    "name": "phone",
+    "hostName": "iPhone",
+    "ip": "192.168.1.60",
+    "wireless": true,
+    "connectDevType": "ap",
+    "ssid": "home",
+    "apMac": "AA-BB-CC-00-00-02",
+    "apName": "AP OFFICE",
+    "radioId": 1,
+    "channel": 149,
+    "rssi": -52,
+    "signalLevel": 88,
+    "switchMac": "AA-BB-CC-00-00-01",
+    "port": 2,
+    "uptime": 4000
+   },
+   {
+    "mac": "AA-BB-CC-00-01-04",
+    "name": "",
+    "hostName": "esp-plug",
+    "ip": "192.168.20.40",
+    "wireless": true,
+    "connectDevType": "ap",
+    "ssid": "iot",
+    "apMac": "AA-BB-CC-00-00-02",
+    "apName": "AP OFFICE",
+    "radioId": 0,
+    "channel": 6,
+    "rssi": -67,
+    "signalLevel": 60,
+    "switchMac": "AA-BB-CC-00-00-01",
+    "port": 2,
+    "uptime": 80000
+   },
+   {
+    "mac": "AA-BB-CC-00-01-05",
+    "name": "thermostat",
+    "ip": "192.168.20.41",
+    "wireless": true,
+    "connectDevType": "ap",
+    "ssid": "iot",
+    "apMac": "AA-BB-CC-00-00-02",
+    "apName": "AP OFFICE",
+    "radioId": 0,
+    "channel": 6,
+    "rssi": -71,
+    "signalLevel": 52,
+    "switchMac": "AA-BB-CC-00-00-01",
+    "port": 2,
+    "uptime": 80000
+   }
+  ]
+ }
+}

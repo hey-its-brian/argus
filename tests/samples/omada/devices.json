@@ -1,0 +1,44 @@
+{
+ "errorCode": 0,
+ "msg": "Success.",
+ "result": {
+  "totalRows": 2,
+  "currentPage": 1,
+  "currentSize": 100,
+  "data": [
+   {
+    "mac": "AA-BB-CC-00-00-01",
+    "name": "SWITCH",
+    "type": "switch",
+    "model": "SG2008P",
+    "ip": "192.168.1.3",
+    "uptime": "19day(s) 4h 12m 7s",
+    "status": 1,
+    "lastSeen": 1798818000000,
+    "cpuUtil": 9,
+    "memUtil": 46,
+    "sn": "SAMPLE0001",
+    "firmwareVersion": "3.20.1 Build 20250101 Rel.00000"
+   },
+   {
+    "mac": "AA-BB-CC-00-00-02",
+    "name": "AP OFFICE",
+    "type": "ap",
+    "model": "EAP610",
+    "ip": "192.168.1.4",
+    "uptime": "19day(s) 4h 10m 55s",
+    "status": 1,
+    "lastSeen": 1798818000000,
+    "cpuUtil": 7,
+    "memUtil": 49,
+    "sn": "SAMPLE0002",
+    "firmwareVersion": "1.6.0 Build 20250101 Rel.00000",
+    "uplinkDeviceMac": "AA-BB-CC-00-00-01",
+    "uplinkDeviceName": "SWITCH",
+    "uplinkDevicePort": 2,
+    "linkSpeed": 3,
+    "needUpgrade": true
+   }
+  ]
+ }
+}

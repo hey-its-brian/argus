@@ -1,0 +1,12 @@
+{
+ "errorCode": 0,
+ "msg": "Success.",
+ "result": {
+  "controllerVer": "5.15.24.21",
+  "apiVer": "3",
+  "configured": true,
+  "type": 10,
+  "supportApp": true,
+  "omadacId": "0123456789abcdef0123456789abcdef"
+ }
+}

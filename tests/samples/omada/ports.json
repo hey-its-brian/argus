@@ -1,0 +1,78 @@
+{
+ "errorCode": 0,
+ "msg": "Success.",
+ "result": [
+  {
+   "port": 1,
+   "name": "Port1",
+   "profileName": "All",
+   "portStatus": {
+    "port": 1,
+    "linkStatus": 1,
+    "linkSpeed": 3,
+    "duplex": 2,
+    "poe": false,
+    "tx": 9000000000,
+    "rx": 48000000000
+   }
+  },
+  {
+   "port": 2,
+   "name": "Port2",
+   "profileName": "All",
+   "portStatus": {
+    "port": 2,
+    "linkStatus": 1,
+    "linkSpeed": 3,
+    "duplex": 2,
+    "poe": true,
+    "poePower": 7.4,
+    "tx": 21000000000,
+    "rx": 3000000000
+   }
+  },
+  {
+   "port": 3,
+   "name": "Port3",
+   "profileName": "All",
+   "portStatus": {
+    "port": 3,
+    "linkStatus": 1,
+    "linkSpeed": 3,
+    "duplex": 2,
+    "poe": false,
+    "tx": 41000000000,
+    "rx": 9000000000
+   }
+  },
+  {
+   "port": 4,
+   "name": "Door cam",
+   "profileName": "IoT",
+   "portStatus": {
+    "port": 4,
+    "linkStatus": 1,
+    "linkSpeed": 2,
+    "duplex": 2,
+    "poe": true,
+    "poePower": 4.1,
+    "tx": 100000000,
+    "rx": 6000000000
+   }
+  },
+  {
+   "port": 5,
+   "name": "Port5",
+   "profileName": "All",
+   "portStatus": {
+    "port": 5,
+    "linkStatus": 0,
+    "linkSpeed": 0,
+    "duplex": 0,
+    "poe": false,
+    "tx": 0,
+    "rx": 0
+   }
+  }
+ ]
+}

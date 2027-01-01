@@ -11,7 +11,7 @@ import re
 import paramiko
 
 from ..net import Problem, explain, ssh, ssh_run
-from .base import Check, Field, Module, Node, Section, ago, busy_pct
+from .base import Check, Field, Module, Node, Section, ago, busy_pct, speed
 
 PARTS = {
     "cpu": "sysctl -n kern.cp_time",
@@ -124,10 +124,6 @@ def wireguard(text: str, now: float) -> list[list]:
     for m in re.finditer(r"^(\S+)\t(\S+)\t(\d+)$", text, re.M):
         out.append([m[1], m[2][:8] + "...", ago(now - int(m[3])) if int(m[3]) else "never"])
     return out
-
-
-def _rate(bps: float) -> str:
-    return f"{bps / 1e6:.1f} Mb/s" if bps >= 1e5 else f"{bps / 1e3:.0f} kb/s"
 
 
 # ---- The module ------------------------------------------------------------
@@ -262,8 +258,8 @@ SETTINGS > SSH."""
                                     [[g["name"], f"{g['latency_ms']:.1f} ms", f"{g['deviation_ms']:.1f} ms", f"{g['loss_pct']:.0f}%"] for g in seen]))
         shown = sorted((n for n in counters if not NOT_TRAFFIC.match(n)), key=lambda n: (n != wan, n))
         if shown:
-            speed = lambda n: [_rate(rates[n][0]), _rate(rates[n][1])] if n in rates else ["", ""]  # noqa: E731
-            sections.append(Section("INTERFACES", "table", ["Interface", "In", "Out"], [[f"{n} (WAN)" if n == wan else n, *speed(n)] for n in shown]))
+            flow = lambda n: [speed(rates[n][0]), speed(rates[n][1])] if n in rates else ["", ""]  # noqa: E731
+            sections.append(Section("INTERFACES", "table", ["Interface", "In", "Out"], [[f"{n} (WAN)" if n == wan else n, *flow(n)] for n in shown]))
         listed = [n for n in KNOWN_SERVICES if n in running or n in (ctx.cfg.get("watch") or [])]
         sections.append(Section("SERVICES", "kv", rows=[[n, "running" if n in running else "not running"] for n in listed]))
         if peers := wireguard(part("wg"), now):

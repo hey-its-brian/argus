@@ -117,6 +117,15 @@ def busy_pct(before: tuple[int, int] | None, now: tuple[int, int]) -> float | No
     return round(100 * (now[0] - before[0]) / (now[1] - before[1]), 1)
 
 
+def number(value) -> float | None:
+    """A number from an API answer, or None for anything else (a missing field, a word, true or false)."""
+    return float(value) if isinstance(value, (int, float)) and not isinstance(value, bool) else None
+
+
+def speed(bps: float) -> str:
+    return f"{bps / 1e6:.1f} Mb/s" if bps >= 1e5 else f"{bps / 1e3:.0f} kb/s"
+
+
 def ago(seconds: float) -> str:
     seconds = max(0, int(seconds))
     for size, unit in ((86400, "d"), (3600, "h"), (60, "min")):

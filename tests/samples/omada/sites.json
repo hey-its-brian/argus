@@ -1,0 +1,19 @@
+{
+ "errorCode": 0,
+ "msg": "Success.",
+ "result": {
+  "totalRows": 1,
+  "currentPage": 1,
+  "currentSize": 100,
+  "data": [
+   {
+    "siteId": "64f0aa00bb11cc22dd33ee44",
+    "name": "Home",
+    "region": "United States",
+    "timeZone": "America/Chicago",
+    "scenario": "Home",
+    "type": 0
+   }
+  ]
+ }
+}
