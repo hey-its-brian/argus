@@ -1,0 +1,8 @@
+{
+  "read": "2027-01-01T10:00:00.000000000Z",
+  "cpu_stats": {"cpu_usage": {"total_usage": 500000000000, "usage_in_kernelmode": 100000000000, "usage_in_usermode": 400000000000},
+                "system_cpu_usage": 9000000000000000, "online_cpus": 8},
+  "precpu_stats": {"cpu_usage": {"total_usage": 0}},
+  "memory_stats": {"usage": 2147483648, "limit": 33554432000, "stats": {"inactive_file": 1073741824, "active_file": 100000}},
+  "networks": {"eth0": {"rx_bytes": 1000, "tx_bytes": 2000}}
+}

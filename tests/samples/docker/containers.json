@@ -1,0 +1,5 @@
+[
+  {"Id": "aaa111", "Names": ["/plex"], "Image": "lscr.io/linuxserver/plex:latest", "State": "running", "Status": "Up 3 days (healthy)", "Created": 1797000000},
+  {"Id": "bbb222", "Names": ["/pihole"], "Image": "pihole/pihole:latest", "State": "running", "Status": "Up 3 days", "Created": 1797000000},
+  {"Id": "ccc333", "Names": ["/tdarr"], "Image": "haveagitgat/tdarr", "State": "exited", "Status": "Exited (137) 2 hours ago", "Created": 1797000000}
+]
